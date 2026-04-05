@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kanban Board Application
 
-## Getting Started
+A beautiful, drag-and-drop Kanban board built with Next.js, featuring persistent local storage and dynamic light/dark modes.
 
-First, run the development server:
+## Instructions to Run Locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Open a terminal and navigate to the root directory `kanban-board-zansphere`.
+2. Install the necessary dependencies if you haven't yet:
+   ```bash
+   npm install
+   ```
+3. Start the project's development server:
+   ```bash
+   npm run dev
+   ```
+4. Open the application at [http://localhost:3000](http://localhost:3000) inside your web browser.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Drag-and-Drop & State Persistence
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This application powers its drag-and-drop user experience securely through `@hello-pangea/dnd`, which is the officially recommended community fork of `react-beautiful-dnd` supplying modern, strict mode compatible functionality for React 18.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+State persistence is handled effortlessly using the `zustand` state store paired with its powerful `persist` middleware.
+When changes are made, such as adding a task or moving a task to a different column, the application calculates the new array mappings inside the frontend state array while instantaneously passing the updated slice configuration down to the browser's `localStorage` framework. Because the state synchronizes asynchronously over local storage, a clean initialization skeleton structure ensures we cleanly bypass Next.js server-side vs client-side hydration issues.
 
-## Learn More
+## Design Decisions
 
-To learn more about Next.js, take a look at the following resources:
+- **Color Mapping & Theming**: The theme toggling leverages Next-Themes to establish the `dark:` CSS mappings inside Tailwind. Hovering over different context columns initiates subtle red, yellow, and green translucent boundaries.
+- **Subtle Interactions**: I focused on a modern aesthetic featuring rich micro-animations. Task cards pop out using 3D scaling when grabbed, and standard buttons employ background fade behaviors. Deep shadows highlight interactivity in the board framework.
+- **Inline Forms**: Creating tasks is constructed dynamically using smooth inline UI input rows as an alternative to pop-up alerts. This creates a much simpler usage loop for the end user.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Potential Future Improvements
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Given more time, here are some features I would implement:
+1. **Dynamic Column Control**: Enabling users to create novel kanban structures beyond the base To Do / In Progress / Done column layout. 
+2. **Cloud Storage**: Migrating away from relying strictly on client-side local storage mechanisms, giving users proper user authentication to tie board state directly with cloud data tools.
+3. **Task Metadata**: Offering extra inputs for descriptions, due dates, checklists, context tags, or associated user badges beyond a direct text title.
